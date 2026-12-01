@@ -22,13 +22,11 @@ HEIGHT = 700
 
 
 def create_canvas(width=WIDTH, height=HEIGHT):
-  """إنشاء لوحة الرسم بأبعاد 1000x700"""
+
   return np.ones((height, width, 3), dtype=float)
 
 
-# ==========================================
-# دوال مساعدة مشتركة للشخصيات
-# ==========================================
+
 def _char_fill_circle(canvas, cx, cy, r, color):
   height, width, _ = canvas.shape
   r_int = int(round(r))
@@ -91,9 +89,7 @@ def _char_stroke_thick(canvas, pts, color, thickness=2.0, closed=False):
       _char_fill_circle(canvas, px, py, rad, color)
 
 
-# ==========================================
-# 1. الشخصية الأولى: الصياد
-# ==========================================
+
 def _hunter_cubic_bezier(p0, p1, p2, p3, steps=140):
   pts = []
   for i in range(steps + 1):
@@ -336,9 +332,7 @@ def draw_hunter(canvas, ox=238.0, oy=312.0, scale=0.35):
   draw_thick_polyline(cross_line, outline, max(1.0, lw * 0.9))
 
 
-# ==========================================
-# 2. الشخصية الثانية: الولد و 3. الشخصية الثالثة: البنت
-# ==========================================
+
 def _pair_fill_poly(canvas, poly, color, alpha=1.0):
   h, w, _ = canvas.shape
   if len(poly) < 3:
@@ -1098,7 +1092,7 @@ def draw_boy(
     cap_col=[0.22, 0.56, 0.75],
     brim_col=[0.13, 0.35, 0.50],
 ):
-  """دالة مستقلة لرسم شخصية الولد"""
+
   _pair_draw_full_body(
       canvas,
       cx,
@@ -1169,7 +1163,7 @@ def draw_girl(
     iris_col=[0.18, 0.22, 0.34],
     hair_col=[0.46, 0.22, 0.19],
 ):
-  """دالة مستقلة لرسم شخصية البنت"""
+
   _pair_draw_full_body(
       canvas,
       cx,
@@ -1213,9 +1207,7 @@ def draw_girl(
   )
 
 
-# ==========================================
-# 4. الشخصية الرابعة: الولد ذو التيشيرت الأحمر (رأس متناسب مع الجسم)
-# ==========================================
+
 def _redshirt_poly(pts, cx, cy, scale):
   return [(cx + x * scale, cy + y * scale) for x, y in pts]
 
@@ -1256,7 +1248,7 @@ def _redshirt_line(canvas, p0, p1, cx, cy, scale, color, thickness=2.0):
 def draw_redshirt_character(
     canvas, cx=315.0, cy=528.0, body_scale=0.38, head_ratio=0.76
 ):
-  """دالة مستقلة لرسم الولد ذي التيشيرت الأحمر والشورت الداكن"""
+
   skin = [247 / 255.0, 198 / 255.0, 171 / 255.0]
   hair = [186 / 255.0, 67 / 255.0, 24 / 255.0]
   hair_dark = [145 / 255.0, 48 / 255.0, 15 / 255.0]
@@ -1546,9 +1538,7 @@ def draw_redshirt_character(
   )
 
 
-# ==========================================
-# 5. الشخصية الخامسة: الراكب بوضعية ركوب العجلة
-# ==========================================
+
 def _rider_cbez(p0, p1, p2, p3, steps=60):
   t = np.linspace(0.0, 1.0, steps + 1)[:, None]
   u = 1.0 - t
@@ -1650,7 +1640,7 @@ def _rider_arm(canvas, sh, el, hd, shirt_c, skin_c, ink, ox, oy, sc, f):
 
 
 def draw_rider(canvas, ox=855.0, oy=422.0, scale=0.50, facing=1.0):
-  """دالة مستقلة لرسم شخصية الراكب بوضعية ركوب العجلة"""
+
   f = 1.0 if facing >= 0 else -1.0
   skin = [0.95, 0.76, 0.52]
   hair = [0.34, 0.18, 0.11]
@@ -1805,9 +1795,7 @@ def draw_rider(canvas, ox=855.0, oy=422.0, scale=0.50, facing=1.0):
   _rider_arm(canvas, (11, -6), (28, 12), (47, 2), shirt, skin, ink, ox, oy, scale, f)
 
 
-# ==========================================
-# 6. الشخصية السادسة: ولد بكاب بوضعية إمساك كاميرا وهمية
-# ==========================================
+
 def _cap_fill_poly(canvas, poly, color, alpha=1.0):
   h, w, _ = canvas.shape
   if poly is None or len(poly) < 3:
@@ -2387,7 +2375,7 @@ def draw_boy_cap_camera_pose(
     mouth_col=(0.78, 0.20, 0.34),
     ink_col=(0.14, 0.14, 0.17),
 ):
-  """الدالة الرئيسية لرسم الشخصية بوضعية الكاميرا الوهمية بدون كاميرا"""
+
   _cap_draw_back_arm_smooth(
       canvas, skin_col, shirt_col, ink_col, ox, oy, scale, facing
   )
@@ -2423,9 +2411,7 @@ def draw_boy_cap_camera_pose(
   )
 
 
-# ==========================================
-# 7. الشخصية السابعة: ولد بوضعية لعب حركية (قصاد الولد ذي التيشيرت الأحمر)
-# ==========================================
+
 def _play_tf(pts, cx, cy, scale, facing=1.0):
   f = 1.0 if facing >= 0 else -1.0
   base_x = 478.0
@@ -2499,7 +2485,7 @@ def draw_playing_boy(
     shoe_sole_col=(214 / 255.0, 188 / 255.0, 155 / 255.0),
     shoe_body_col=(247 / 255.0, 247 / 255.0, 247 / 255.0),
 ):
-  """دالة مستقلة لرسم شخصية الولد بوضعية اللعب قصاد الولد ذي التيشيرت الأحمر"""
+
   f = 1.0 if facing >= 0 else -1.0
   ref_cx, ref_cy = 470.0, 130.0
   fcx, fcy = ref_cx + 8.0, ref_cy + 44.0
@@ -2868,9 +2854,7 @@ def draw_playing_boy(
   )
 
 
-# ==========================================
-# رسم الشخصيات فقط بدون خلفية
-# ==========================================
+
 def draw_characters(canvas=None):
   if canvas is None:
     canvas = create_canvas()
